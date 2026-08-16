@@ -190,6 +190,11 @@ jobs:
       run: |
         & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --no-cache --package opencloud/opencloud-desktop
 
+    - name: Package Windows installer
+      if: matrix.target == 'windows-cl-msvc2022-x86_64'
+      run: |
+        & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --no-cache --package --options "[Packager]PackageType=NullsoftInstallerPackager" --options "[Packager]Destination=${{ github.workspace }}/binaries/" opencloud/opencloud-desktop
+
     - name: Prepare artifacts
       run: |
         Copy-Item "${home}/craft/binaries/*" "${env:GITHUB_WORKSPACE}/binaries/" -ErrorAction SilentlyContinue
