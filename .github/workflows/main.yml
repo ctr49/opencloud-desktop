@@ -190,6 +190,9 @@ jobs:
         if ($IsWindows) {
             & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c dev-utils/nsis
         } elseif($IsLinux) {
+            # OpenVFS
+            dnf install -y fuse3-devel
+            & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --set "enableOpenVFS=true" opencloud/opencloud-desktop
             & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c dev-utils/linuxdeploy
         } elseif($IsMacOS -and ${env:SIGN_PACKAGE} -ieq "true") {
             brew install packages
